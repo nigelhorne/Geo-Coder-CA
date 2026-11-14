@@ -1,6 +1,25 @@
 Revision history for Geo-Coder-CA
 
-0.17
+0.18	Sun Oct 25 05:10:00 PM EDT 2026
+	[ Tests ]
+	- .github/workflows/actionlint.yml lints every workflow on push and pull
+	  request: actionlint reads each expression with the contexts available where
+	  it stands, which is how Database-BI's browser.yml was refused whole -
+	  "Unrecognized named-value: 'runner'" for ${{ runner.temp }} in a job-level
+	  env, with none of its four jobs run - and shellcheck checks the shell inside
+	  every run: block.  Both are downloaded from a pinned release with a
+	  verified checksum, and the workflows are found rather than listed, so one
+	  added later is covered without being added here as well.  The file is the
+	  one the distributions that share these workflows carry unchanged - the
+	  contract job's four callers, the siblings it checks out and the eight the
+	  location-predicate fuzz assembles - so the copies here are held to the same
+	  rules.
+	- The findings it reported in .github/workflows/perl-ci.yml are fixed rather
+	  than silenced: the documented `eval "$(perl -Mlocal::lib)"` idiom is quoted
+	  (SC2046), and `find lib -name '*.pm' | xargs` is -print0 and -0 now
+	  (SC2038), so a module path holding a space is no longer split into two.
+
+0.17	Sun Oct 18 09:35:30 PM EDT 2026
 	geocode(): the location rule is Geo::Location::Predicate's, which is a
 		distribution of its own now, so this module declares it as a recommendation in
 		META instead of requiring Geo::Coder::Free, and nothing here decides the rule
